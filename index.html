@@ -1,0 +1,725 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTODEV AI — Autonomous Engineering Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#B4C5FF',
+        'on-secondary': '#002A78',
+        'secondary-container': '#0053DB',
+        'on-secondary-container': '#CDD7FF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#007184',
+        'on-tertiary-container': '#B7EFFF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#11131C',
+        'on-background': '#E1E1EF',
+        'surface': '#11131C',
+        'surface-dim': '#11131C',
+        'surface-bright': '#373943',
+        'surface-container-lowest': '#0C0E17',
+        'surface-container-low': '#191B24',
+        'surface-container': '#1D1F29',
+        'surface-container-high': '#282933',
+        'surface-container-highest': '#32343E',
+        'on-surface': '#E1E1EF',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#E1E1EF',
+        'inverse-on-surface': '#2E303A',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Ubuntu"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-scrim/70 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-surface-container-low border-r border-outline-variant/50 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- AUTODEV AI Logo -->
+        <div class="flex items-center justify-between gap-2 px-1">
+          <a href="#overview" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded">
+            <div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center border border-primary/40 shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L3 7V17L12 22L21 17V7L12 2Z" stroke="#EDE0FF" stroke-width="1.75" stroke-linejoin="round"></path>
+                <path d="M12 8V16M8.5 10L12 8L15.5 10" stroke="#4CD7F6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">AUTODEV AI</span>
+              <span class="font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">ENTERPRISE v2.4</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="#overview" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-container-high text-on-surface border border-primary/40 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-tertiary" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="#agent-workspace" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Agent Workspace</span>
+          </a>
+          <a href="#task-planner" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Task Planner</span>
+          </a>
+          <a href="#repo-analyzer" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_tree</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Repository Analyzer</span>
+          </a>
+          <a href="#code-generator" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code_blocks</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Code Generator</span>
+          </a>
+          <a href="#bug-detection" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bug_report</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Bug Detection</span>
+          </a>
+          <a href="#test-center" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Test Center</span>
+          </a>
+          <a href="#code-review" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Code Review</span>
+          </a>
+          <a href="#github-integration" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">GitHub Integration</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Cluster Footer -->
+      <div class="p-5 border-t border-outline-variant/40">
+        <div class="rounded bg-surface-container p-3.5 border border-outline-variant/40 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Compute Cluster</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">99.98%</span>
+          </div>
+          <p class="font-mono text-mono-sm text-on-surface truncate" data-design-text-token="mono-sm">us-west-2 · 8x H100</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-low border-b border-outline-variant/50 px-4 lg:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-xl">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface border border-outline-variant/50">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+            <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Search repositories, tasks, or logs</span>
+            <span class="material-symbols-outlined text-outline text-[18px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search repositories, tasks, or logs..." class="w-full rounded bg-surface-container-lowest border border-outline-variant/60 pl-9 pr-12 py-2 text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary focus:outline-none transition-colors duration-state-change ease-state-change">
+            <span class="font-mono text-mono-sm text-outline bg-surface-container px-1.5 py-0.5 rounded-sm border border-outline-variant/40 absolute right-2.5 pointer-events-none hidden sm:inline-block" data-design-text-token="mono-sm">⌘K</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary-container/40 text-tertiary border border-tertiary/40 font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-tertiary shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Agent status: Ready</span>
+          </span>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant/50 hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </button>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">3</span>
+            </span>
+          </div>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant/40">
+            <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center border border-secondary/40 shrink-0">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">EV</span>
+            </div>
+            <div class="hidden md:flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-tight" data-design-text-token="label-lg">Elena Vance</span>
+              <span class="font-body text-body-sm text-on-surface-variant leading-tight" data-design-text-token="body-sm">Principal Engineer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-4 lg:p-6 flex flex-col gap-6 max-w-[1600px] w-full mx-auto">
+
+        <!-- Welcome Header + New Task CTA -->
+        <section aria-labelledby="welcome-heading" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 id="welcome-heading" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Your Autonomous Engineering Workspace
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Orchestrate multi-repo planning, autonomous implementation, static analysis, and automated verification.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="new-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary-container/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">New Task</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 KPI Metric Cards -->
+        <section aria-label="Engineering metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <!-- Total Projects Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant/50 rounded-md p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Total Projects</h2>
+              <span class="material-symbols-outlined text-tertiary text-[20px]" aria-hidden="true">folder_data</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">42</p>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+4 this week</span>
+            </div>
+          </article>
+
+          <!-- Tasks Completed Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant/50 rounded-md p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Tasks Completed</h2>
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">task_alt</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1,284</p>
+              <span class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">98.2% auto</span>
+            </div>
+          </article>
+
+          <!-- Bugs Detected Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant/50 rounded-md p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Bugs Detected</h2>
+              <span class="material-symbols-outlined text-warning text-[20px]" aria-hidden="true">bug_report</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">19</p>
+              <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">3 critical</span>
+            </div>
+          </article>
+
+          <!-- Tests Passed Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant/50 rounded-md p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Tests Passed</h2>
+              <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">verified</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">99.4%</p>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">4,812 / 4,841</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Execution Monitor (5-Stage Pipeline) -->
+        <section aria-labelledby="execution-monitor-heading" class="bg-surface-container border border-outline-variant/50 rounded-md overflow-hidden">
+          <header class="px-5 py-3.5 border-b border-outline-variant/40 bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-tertiary text-[20px]" aria-hidden="true">bolt</span>
+              <h2 id="execution-monitor-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Execution Monitor</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">TASK-418 · acme/auth-gateway</span>
+            </div>
+            <span class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">Elapsed: 01m 42s</span>
+          </header>
+
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <!-- Stage 1: Planning -->
+            <div class="rounded bg-surface-container-low border border-success/40 p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Planning</span>
+                <span class="material-symbols-outlined text-success text-[18px]" aria-hidden="true">check_circle</span>
+              </div>
+              <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Completed · 12s</span>
+            </div>
+
+            <!-- Stage 2: Code Analysis -->
+            <div class="rounded bg-surface-container-low border border-success/40 p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Code Analysis</span>
+                <span class="material-symbols-outlined text-success text-[18px]" aria-hidden="true">check_circle</span>
+              </div>
+              <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Completed · 28s</span>
+            </div>
+
+            <!-- Stage 3: Implementation (Active) -->
+            <div class="rounded bg-tertiary-container/25 border border-tertiary p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Implementation</span>
+                <span class="material-symbols-outlined text-tertiary text-[18px]" aria-hidden="true">sync</span>
+              </div>
+              <span class="font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">Active · 62s</span>
+            </div>
+
+            <!-- Stage 4: Testing -->
+            <div class="rounded bg-surface-container-lowest border border-outline-variant/40 p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Testing</span>
+                <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">schedule</span>
+              </div>
+              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Queued</span>
+            </div>
+
+            <!-- Stage 5: Code Review -->
+            <div class="rounded bg-surface-container-lowest border border-outline-variant/40 p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Code Review</span>
+                <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">schedule</span>
+              </div>
+              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Queued</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Agent Workspace Grid -->
+        <section id="agent-workspace" aria-labelledby="agent-workspace-heading" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+
+          <!-- Left 7 Cols: AI Agent Chat Interface + Task Instruction Input -->
+          <article class="xl:col-span-7 bg-surface-container border border-outline-variant/50 rounded-md overflow-hidden flex flex-col justify-between">
+            <header class="px-5 py-4 border-b border-outline-variant/40 bg-surface-container-low flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">smart_toy</span>
+                <h2 id="agent-workspace-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AI Agent Workspace</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Model: autodev-core-4.5</span>
+            </header>
+
+            <!-- Chat Stream -->
+            <div id="agent-chat-stream" class="p-5 flex flex-col gap-4 flex-1 bg-surface-container">
+              <!-- User Message -->
+              <div class="flex flex-col gap-1.5 items-end">
+                <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Elena Vance · 06:04:12</span>
+                <div class="max-w-xl rounded-md bg-secondary-container/40 border border-secondary/40 px-4 py-3 text-body-md text-on-surface">
+                  <p data-design-text-token="body-md">Rotate RS256 signing keys with zero downtime in <span class="font-mono text-mono-sm text-tertiary">acme/auth-gateway</span> and add edge-case tests for expired JWKS caches.</p>
+                </div>
+              </div>
+
+              <!-- Agent Response -->
+              <div class="flex flex-col gap-1.5 items-start">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">AUTODEV Agent · 06:04:18</span>
+                </div>
+                <div class="max-w-2xl rounded-md bg-surface-container-low border border-outline-variant/50 px-4 py-3.5 flex flex-col gap-2.5">
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                    AST dependency graph mapped across 14 modules. Implementing dual-key verification window in <span class="font-mono text-mono-sm text-primary">src/middleware/jwt_verifier.rs</span> and updating JWKS cache invalidation hooks.
+                  </p>
+                  <div class="rounded bg-surface-container-lowest border border-outline-variant/40 px-3 py-2 font-mono text-mono-sm text-on-surface-variant flex items-center justify-between gap-4">
+                    <span data-design-text-token="mono-sm">+48 / -12 lines · src/middleware/jwt_verifier.rs</span>
+                    <span class="text-tertiary" data-design-text-token="mono-sm">Writing...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Task Instruction Input -->
+            <form id="task-instruction-form" class="p-4 border-t border-outline-variant/40 bg-surface-container-low flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <label for="task-instruction-input" class="sr-only">Task instruction input</label>
+              <input id="task-instruction-input" type="text" placeholder="Instruct AUTODEV Agent (e.g., Add rate limiting to /v2/tokens)..." class="flex-1 rounded bg-surface-container-lowest border border-outline-variant/60 px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary focus:outline-none transition-colors duration-state-change ease-state-change">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary-container/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary transition-colors duration-state-change ease-state-change shrink-0">
+                <span data-design-text-token="label-lg">Run Task</span>
+              </button>
+            </form>
+          </article>
+
+          <!-- Right 5 Cols: Execution Plan, Code Generation Status & Activity Timeline -->
+          <div class="xl:col-span-5 flex flex-col gap-4">
+
+            <!-- Execution Plan -->
+            <article class="bg-surface-container border border-outline-variant/50 rounded-md p-5 flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Execution Plan</h3>
+                <span class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">2 / 4 steps</span>
+              </header>
+              <ul class="flex flex-col gap-2.5">
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface-variant">
+                  <span class="material-symbols-outlined text-success text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Map token verification call sites across workspace</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface-variant">
+                  <span class="material-symbols-outlined text-success text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Scaffold dual-key JWKS cache fallback</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-tertiary text-[18px] shrink-0" aria-hidden="true">radio_button_checked</span>
+                  <span data-design-text-token="body-md">Implement zero-downtime key rotation handler</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-body-md text-outline">
+                  <span class="material-symbols-outlined text-outline text-[18px] shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                  <span data-design-text-token="body-md">Run integration suite &amp; security audit</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Code Generation Status -->
+            <article class="bg-surface-container border border-outline-variant/50 rounded-md p-5 flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Code Generation Status</h3>
+                <span class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">74%</span>
+              </header>
+              <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden border border-outline-variant/30">
+                <div class="h-full w-3/4 rounded-full bg-tertiary"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 font-mono text-mono-sm text-on-surface-variant">
+                <span data-design-text-token="mono-sm">src/middleware/jwt_verifier.rs</span>
+                <span class="tabular-nums" data-design-text-token="mono-sm">142 tok/s</span>
+              </div>
+            </article>
+
+            <!-- Agent Activity Timeline -->
+            <article class="bg-surface-container border border-outline-variant/50 rounded-md p-5 flex flex-col gap-3 flex-1">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Agent Activity Timeline</h3>
+                <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">Live</span>
+              </header>
+              <ol class="flex flex-col gap-2.5 border-l border-outline-variant/50 pl-3.5 ml-1">
+                <li class="flex items-baseline justify-between gap-3">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Patched <span class="font-mono text-primary">jwt_verifier.rs</span></span>
+                  <span class="font-mono text-mono-sm text-outline tabular-nums shrink-0" data-design-text-token="mono-sm">06:05:44</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-3">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Verified 14 AST dependencies</span>
+                  <span class="font-mono text-mono-sm text-outline tabular-nums shrink-0" data-design-text-token="mono-sm">06:04:51</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-3">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cloned <span class="font-mono">acme/auth-gateway@main</span></span>
+                  <span class="font-mono text-mono-sm text-outline tabular-nums shrink-0" data-design-text-token="mono-sm">06:04:19</span>
+                </li>
+              </ol>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Bottom Grid: Recent Projects + Terminal Panel -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+
+          <!-- Recent Projects Table (7 cols) -->
+          <article class="xl:col-span-7 bg-surface-container border border-outline-variant/50 rounded-md overflow-hidden flex flex-col">
+            <header class="px-5 py-4 border-b border-outline-variant/40 bg-surface-container-low flex items-center justify-between gap-3">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Projects</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">4 active repos</span>
+            </header>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant/40 bg-surface-container-low/60">
+                    <th scope="col" class="px-3.5 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-sm">Project Name</span>
+                    </th>
+                    <th scope="col" class="px-3.5 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-sm">Language</span>
+                    </th>
+                    <th scope="col" class="px-3.5 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-sm">Updated</span>
+                    </th>
+                    <th scope="col" class="px-3.5 py-3 font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-sm">Status</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/30">
+                  <tr class="hover:bg-surface-container-high/50 transition-colors duration-state-change ease-state-change">
+                    <td class="px-3.5 py-3 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">acme/auth-gateway</span>
+                    </td>
+                    <td class="px-3.5 py-3 font-mono text-mono-sm text-secondary">
+                      <span data-design-text-token="mono-sm">Rust</span>
+                    </td>
+                    <td class="px-3.5 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-sm">4m ago</span>
+                    </td>
+                    <td class="px-3.5 py-3">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-container/40 text-tertiary border border-tertiary/40 font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high/50 transition-colors duration-state-change ease-state-change">
+                    <td class="px-3.5 py-3 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">acme/billing-ledger</span>
+                    </td>
+                    <td class="px-3.5 py-3 font-mono text-mono-sm text-secondary">
+                      <span data-design-text-token="mono-sm">TypeScript</span>
+                    </td>
+                    <td class="px-3.5 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-sm">22m ago</span>
+                    </td>
+                    <td class="px-3.5 py-3">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container/50 text-success border border-success/40 font-label text-label-sm" data-design-text-token="label-sm">Deployed</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high/50 transition-colors duration-state-change ease-state-change">
+                    <td class="px-3.5 py-3 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">acme/vector-indexer</span>
+                    </td>
+                    <td class="px-3.5 py-3 font-mono text-mono-sm text-secondary">
+                      <span data-design-text-token="mono-sm">Python</span>
+                    </td>
+                    <td class="px-3.5 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-sm">1h ago</span>
+                    </td>
+                    <td class="px-3.5 py-3">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container/50 text-warning border border-warning/40 font-label text-label-sm" data-design-text-token="label-sm">Reviewing</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high/50 transition-colors duration-state-change ease-state-change">
+                    <td class="px-3.5 py-3 font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">acme/edge-router</span>
+                    </td>
+                    <td class="px-3.5 py-3 font-mono text-mono-sm text-secondary">
+                      <span data-design-text-token="mono-sm">Go</span>
+                    </td>
+                    <td class="px-3.5 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                      <span data-design-text-token="mono-sm">3h ago</span>
+                    </td>
+                    <td class="px-3.5 py-3">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container/50 text-success border border-success/40 font-label text-label-sm" data-design-text-token="label-sm">Passing</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Terminal Panel (5 cols) -->
+          <article class="xl:col-span-5 bg-surface-container-lowest border border-outline-variant/50 rounded-md overflow-hidden flex flex-col">
+            <header class="px-4 py-3 border-b border-outline-variant/40 bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-tertiary text-[18px]" aria-hidden="true">terminal</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Terminal Panel</h2>
+              </div>
+              <div role="tablist" aria-label="Terminal views" class="flex items-center gap-1.5">
+                <button id="tab-logs" role="tab" aria-selected="true" aria-controls="panel-logs" type="button" class="px-3 py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant/50 font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">Execution logs</span>
+                </button>
+                <button id="tab-tests" role="tab" aria-selected="false" aria-controls="panel-tests" type="button" class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm">Test results</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Execution Logs Panel -->
+            <div id="panel-logs" role="tabpanel" aria-labelledby="tab-logs" class="p-4 font-mono text-mono-md text-on-surface flex flex-col gap-2 overflow-x-auto flex-1">
+              <p class="text-on-surface-variant" data-design-text-token="mono-md"><span class="text-outline">06:04:19</span> <span class="text-secondary">[AGENT]</span> Indexed 142 files in acme/auth-gateway (184ms)</p>
+              <p class="text-on-surface-variant" data-design-text-token="mono-md"><span class="text-outline">06:04:32</span> <span class="text-primary">[PLAN]</span> Generated 4-step migration graph for RS256 rotation</p>
+              <p class="text-on-surface-variant" data-design-text-token="mono-md"><span class="text-outline">06:05:10</span> <span class="text-tertiary">[CODE]</span> Writing src/middleware/jwt_verifier.rs (+48 -12)</p>
+              <p class="text-on-surface-variant" data-design-text-token="mono-md"><span class="text-outline">06:05:44</span> <span class="text-success">[CHECK]</span> cargo check --workspace passed with 0 warnings</p>
+              <p class="text-tertiary" data-design-text-token="mono-md"><span class="text-outline">06:06:02</span> <span class="text-tertiary">[RUN]</span> Executing cargo test jwks_rotation_suite...</p>
+            </div>
+
+            <!-- Test Results Panel (hidden by default) -->
+            <div id="panel-tests" role="tabpanel" aria-labelledby="tab-tests" class="p-4 font-mono text-mono-md text-on-surface flex-col gap-2 overflow-x-auto flex-1 hidden">
+              <p class="text-success" data-design-text-token="mono-md">PASS  tests/jwks_rotation.rs::test_dual_key_grace_window (14ms)</p>
+              <p class="text-success" data-design-text-token="mono-md">PASS  tests/jwks_rotation.rs::test_expired_cache_fallback (21ms)</p>
+              <p class="text-success" data-design-text-token="mono-md">PASS  tests/jwks_rotation.rs::test_reject_revoked_kid (9ms)</p>
+              <p class="text-on-surface-variant pt-2 border-t border-outline-variant/30 tabular-nums" data-design-text-token="mono-md">Summary: 38 passed, 0 failed · Coverage: 96.8%</p>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function setSidebar(open) {
+        if (!sidebar || !backdrop) return;
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.classList.remove('hidden');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { setSidebar(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setSidebar(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setSidebar(false); });
+
+      var tabLogs = document.getElementById('tab-logs');
+      var tabTests = document.getElementById('tab-tests');
+      var panelLogs = document.getElementById('panel-logs');
+      var panelTests = document.getElementById('panel-tests');
+
+      function selectTab(activeTab) {
+        var isLogs = activeTab === 'logs';
+        tabLogs.setAttribute('aria-selected', String(isLogs));
+        tabTests.setAttribute('aria-selected', String(!isLogs));
+
+        if (isLogs) {
+          tabLogs.className = 'px-3 py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant/50 font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          tabTests.className = 'px-3 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          panelLogs.classList.remove('hidden');
+          panelLogs.classList.add('flex');
+          panelTests.classList.add('hidden');
+          panelTests.classList.remove('flex');
+        } else {
+          tabTests.className = 'px-3 py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant/50 font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          tabLogs.className = 'px-3 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          panelTests.classList.remove('hidden');
+          panelTests.classList.add('flex');
+          panelLogs.classList.add('hidden');
+          panelLogs.classList.remove('flex');
+        }
+      }
+
+      if (tabLogs) tabLogs.addEventListener('click', function () { selectTab('logs'); });
+      if (tabTests) tabTests.addEventListener('click', function () { selectTab('tests'); });
+
+      var newTaskBtn = document.getElementById('new-task-btn');
+      var taskInput = document.getElementById('task-instruction-input');
+      var taskForm = document.getElementById('task-instruction-form');
+      var chatStream = document.getElementById('agent-chat-stream');
+
+      if (newTaskBtn && taskInput) {
+        newTaskBtn.addEventListener('click', function () {
+          taskInput.focus();
+        });
+      }
+
+      if (taskForm && taskInput && chatStream) {
+        taskForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = taskInput.value.trim();
+          if (!val) return;
+          var msg = document.createElement('div');
+          msg.className = 'flex flex-col gap-1.5 items-end';
+          msg.innerHTML = '<span class="font-mono text-mono-sm text-outline">Elena Vance · Just now</span><div class="max-w-xl rounded-md bg-secondary-container/40 border border-secondary/40 px-4 py-3 text-body-md text-on-surface"></div>';
+          msg.querySelector('div').textContent = val;
+          chatStream.appendChild(msg);
+          taskInput.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
